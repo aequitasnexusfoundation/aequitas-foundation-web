@@ -99,7 +99,7 @@ export default async function LegalPage() {
               Scope Notice
             </div>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">
-              The Aequitas Foundation provides neutral technical verification
+              The Aequitas Nexus Foundation provides neutral technical verification
               and factual record-custodian certifications. It does not provide
               legal advice or represent any association, board, or member.
             </p>

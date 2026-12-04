@@ -22,8 +22,9 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: 'The Aequitas Foundation | Standards for Member-Governed Communities',
-    template: '%s | The Aequitas Foundation',
+    default:
+      'The Aequitas Nexus Foundation | Standards for Member-Governed Communities',
+    template: '%s | The Aequitas Nexus Foundation',
   },
   description:
     'Impartial, non-profit 501(c)(6) standards steward providing tamper-evident cryptographic verification, Zero-PII ballot privacy, and court-ready audit trails for Member-Governed Communities (MGCs).',

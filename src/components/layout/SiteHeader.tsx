@@ -30,7 +30,7 @@ export function SiteHeader() {
           <UniversalShield size={38} />
           <div className="leading-tight">
             <span className="block font-serif text-lg font-semibold tracking-tight text-slate-900">
-              The Aequitas Foundation
+              The Aequitas Nexus Foundation
             </span>
             <span className="block text-[11px] font-medium uppercase tracking-[0.14em] text-slate-500">
               IRC § 501(c)(6) Standards Steward

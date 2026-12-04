@@ -1,17 +1,20 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, Database, Hash, ShieldCheck } from 'lucide-react';
+import { ArrowRight, Database, ExternalLink, GitPullRequest, Hash, ShieldCheck } from 'lucide-react';
 import { GovernanceTracksTabs } from '@/components/protocol/GovernanceTracksTabs';
-import { getGovernanceTracks } from '@/lib/reader';
+import { getGovernanceTracks, getSiteSettings } from '@/lib/reader';
 
 export const metadata: Metadata = {
   title: 'How It Works & 7 Governance Tracks',
   description:
-    'Explore the 7 standardized governance tracks and the Zero-PII decoupling architecture maintained by The Aequitas Foundation.',
+    'Explore the 7 standardized governance tracks and the Zero-PII decoupling architecture maintained by The Aequitas Nexus Foundation.',
 };
 
 export default async function ProtocolPage() {
-  const tracks = await getGovernanceTracks();
+  const [tracks, settings] = await Promise.all([
+    getGovernanceTracks(),
+    getSiteSettings(),
+  ]);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
@@ -102,6 +105,16 @@ export default async function ProtocolPage() {
           >
             Review Evidentiary Admissibility
           </Link>
+          <a
+            href={settings.governanceRepoUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-md border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-800 hover:border-teal-600 hover:text-teal-700"
+          >
+            <GitPullRequest className="h-4 w-4 text-teal-600" />
+            Propose a Track RFC
+            <ExternalLink className="h-3.5 w-3.5" />
+          </a>
         </div>
       </section>
     </div>

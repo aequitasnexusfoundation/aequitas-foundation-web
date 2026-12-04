@@ -1,7 +1,8 @@
-foundationName: The Aequitas Foundation, Inc.
+foundationName: The Aequitas Nexus Foundation, Inc.
 verifierUrl: https://verify.aequitasnexus.foundation
+governanceRepoUrl: https://github.com/aequitasnexusfoundation/aequitas-governance
 mailingAddress: |-
-  The Aequitas Foundation, Inc.
+  The Aequitas Nexus Foundation, Inc.
   1000 N. West Street, Suite 1200
   Wilmington, DE 19801
 generalEmail: info@aequitasnexus.foundation

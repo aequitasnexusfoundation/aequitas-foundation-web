@@ -4,10 +4,12 @@ import keystaticConfig from '@keystatic-config';
 export const reader = createReader(process.cwd(), keystaticConfig);
 
 export const DEFAULT_SITE_SETTINGS = {
-  foundationName: 'The Aequitas Foundation, Inc.',
+  foundationName: 'The Aequitas Nexus Foundation, Inc.',
   verifierUrl: 'https://verify.aequitasnexus.foundation',
+  governanceRepoUrl:
+    'https://github.com/aequitasnexusfoundation/aequitas-governance',
   mailingAddress:
-    'The Aequitas Foundation, Inc.\n1000 N. West Street, Suite 1200\nWilmington, DE 19801',
+    'The Aequitas Nexus Foundation, Inc.\n1000 N. West Street, Suite 1200\nWilmington, DE 19801',
   generalEmail: 'info@aequitasnexus.foundation',
   recordsEmail: 'records@aequitasnexus.foundation',
   certifyEmail: 'certify@aequitasnexus.foundation',
@@ -20,6 +22,8 @@ export async function getSiteSettings() {
     foundationName:
       settings?.foundationName || DEFAULT_SITE_SETTINGS.foundationName,
     verifierUrl: settings?.verifierUrl || DEFAULT_SITE_SETTINGS.verifierUrl,
+    governanceRepoUrl:
+      settings?.governanceRepoUrl || DEFAULT_SITE_SETTINGS.governanceRepoUrl,
     mailingAddress:
       settings?.mailingAddress || DEFAULT_SITE_SETTINGS.mailingAddress,
     generalEmail: settings?.generalEmail || DEFAULT_SITE_SETTINGS.generalEmail,

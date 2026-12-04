@@ -59,7 +59,7 @@ export default function CommunitiesPage() {
           Member-Governed Communities We Serve
         </h1>
         <p className="mt-4 text-base leading-relaxed text-slate-600">
-          The Aequitas Foundation standards are anchored in the high-scrutiny
+          The Aequitas Nexus Foundation standards are anchored in the high-scrutiny
           statutory requirements of residential Community Associations and
           extend seamlessly across five additional sectors of{' '}
           <strong className="font-semibold text-slate-900">

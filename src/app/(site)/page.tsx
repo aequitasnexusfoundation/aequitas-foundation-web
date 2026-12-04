@@ -18,7 +18,7 @@ export default function HomePage() {
               Impartial Verification Standards for Member-Governed Communities.
             </h1>
             <p className="mt-5 text-lg leading-relaxed text-slate-600">
-              The Aequitas Foundation provides tamper-evident cryptographic
+              The Aequitas Nexus Foundation provides tamper-evident cryptographic
               verification, Zero-PII secret-ballot privacy, and court-ready
               audit trails for <strong className="font-semibold text-slate-900">Member-Governed Communities (MGCs)</strong>
               —protecting fiduciary boards, members, and statutory due process.

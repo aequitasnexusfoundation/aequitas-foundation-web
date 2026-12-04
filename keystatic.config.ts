@@ -27,17 +27,21 @@ export default config({
             schema: {
                 foundationName: fields.text({
                     label: 'Legal Entity Name',
-                    defaultValue: 'The Aequitas Foundation, Inc.',
+                    defaultValue: 'The Aequitas Nexus Foundation, Inc.',
                 }),
                 verifierUrl: fields.url({
                     label: 'Live Chain Verifier URL',
                     defaultValue: 'https://verify.aequitasnexus.foundation',
                 }),
+                governanceRepoUrl: fields.url({
+                    label: 'Public RFC & Governance Repository URL',
+                    defaultValue: 'https://github.com/aequitasnexusfoundation/aequitas-governance',
+                }),
                 mailingAddress: fields.text({
                     label: 'Registered Mailing Address',
                     multiline: true,
                     defaultValue:
-                        'The Aequitas Foundation, Inc.\n1000 N. West Street, Suite 1200\nWilmington, DE 19801',
+                        'The Aequitas Nexus Foundation, Inc.\n1000 N. West Street, Suite 1200\nWilmington, DE 19801',
                 }),
                 generalEmail: fields.text({
                     label: 'General Inquiries Email',

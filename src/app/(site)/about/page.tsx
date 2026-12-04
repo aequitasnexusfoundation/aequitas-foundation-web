@@ -6,7 +6,7 @@ import { getSiteSettings } from '@/lib/reader';
 export const metadata: Metadata = {
   title: 'About Us & Symbolism',
   description:
-    'Origin narrative, institutional boundaries, and the Scales-Sword-Lattice symbolism of The Aequitas Foundation, Inc.',
+    'Origin narrative, institutional boundaries, and the Scales-Sword-Lattice symbolism of The Aequitas Nexus Foundation, Inc.',
 };
 
 const MATRIX_ROWS = [
@@ -38,12 +38,12 @@ export default async function AboutPage() {
           Institutional Mission
         </p>
         <h1 className="mt-2 font-serif text-4xl font-semibold text-slate-900">
-          About The Aequitas Foundation
+          About The Aequitas Nexus Foundation
         </h1>
         <p className="mt-4 text-base leading-relaxed text-slate-600">
           Millions of households, workers, and cooperative members rely on
           volunteer boards and internal elections to steward shared assets. The
-          Aequitas Foundation was established so that the integrity of notices,
+          Aequitas Nexus Foundation was established so that the integrity of notices,
           ballots, and fiduciary records can be verified independently—without
           forcing communities to sacrifice member privacy or trust a single
           vendor.

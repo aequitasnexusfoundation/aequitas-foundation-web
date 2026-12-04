@@ -6,6 +6,7 @@ interface SiteFooterProps {
   settings: {
     foundationName: string;
     verifierUrl: string;
+    governanceRepoUrl: string;
     mailingAddress: string;
     generalEmail: string;
     recordsEmail: string;
@@ -75,6 +76,17 @@ export function SiteFooter({ settings }: SiteFooterProps) {
                 <Link href="/about" className="hover:text-white">
                   About Us &amp; Symbolism
                 </Link>
+              </li>
+              <li>
+                <a
+                  href={settings.governanceRepoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 hover:text-white"
+                >
+                  Public RFCs &amp; Standards
+                  <ExternalLink className="h-3 w-3 text-slate-400" />
+                </a>
               </li>
             </ul>
           </div>

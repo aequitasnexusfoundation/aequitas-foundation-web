@@ -6,7 +6,7 @@ import { getSiteSettings } from '@/lib/reader';
 export const metadata: Metadata = {
   title: 'Public Verifier Gateway',
   description:
-    'Three-step orientation and direct handoff to the standalone Aequitas Foundation public verification explorer.',
+    'Three-step orientation and direct handoff to the standalone Aequitas Nexus Foundation public verification explorer.',
 };
 
 const STEPS = [

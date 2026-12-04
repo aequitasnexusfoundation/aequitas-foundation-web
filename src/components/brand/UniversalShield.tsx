@@ -9,7 +9,7 @@ interface UniversalShieldProps {
 export function UniversalShield({
   className,
   size = 40,
-  title = 'The Aequitas Foundation Universal Shield',
+  title = 'The Aequitas Nexus Foundation Universal Shield',
 }: UniversalShieldProps) {
   return (
     <svg

@@ -1,11 +1,11 @@
 import type { Metadata } from 'next';
-import { Download, FileText, Landmark, Shield } from 'lucide-react';
-import { getGoverningDocuments } from '@/lib/reader';
+import { Download, ExternalLink, FileText, GitPullRequest, Landmark, MessageSquare, Shield } from 'lucide-react';
+import { getGoverningDocuments, getSiteSettings } from '@/lib/reader';
 
 export const metadata: Metadata = {
   title: 'Governance & Neutrality',
   description:
-    'Non-stock Delaware 501(c)(6) structure, multi-class board representation, and public governing documents of The Aequitas Foundation, Inc.',
+    'Non-stock Delaware 501(c)(6) structure, multi-class board representation, and public governing documents of The Aequitas Nexus Foundation, Inc.',
 };
 
 const CATEGORY_LABELS: Record<'charter' | 'policy' | 'relayer', string> = {
@@ -15,7 +15,10 @@ const CATEGORY_LABELS: Record<'charter' | 'policy' | 'relayer', string> = {
 };
 
 export default async function GovernancePage() {
-  const documents = await getGoverningDocuments();
+  const [documents, settings] = await Promise.all([
+    getGoverningDocuments(),
+    getSiteSettings(),
+  ]);
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
@@ -27,7 +30,7 @@ export default async function GovernancePage() {
           Governance &amp; Commercial Neutrality
         </h1>
         <p className="mt-4 text-base leading-relaxed text-slate-600">
-          The Aequitas Foundation, Inc. is organized as a Delaware Non-Stock
+          The Aequitas Nexus Foundation, Inc. is organized as a Delaware Non-Stock
           Corporation operating as an IRC § 501(c)(6) standards stewardship
           organization. It has no shareholders, distributes no dividends, and is
           structurally prohibited from favoring any commercial software vendor.
@@ -134,6 +137,48 @@ export default async function GovernancePage() {
               </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Open RFC & Standards Participation */}
+      <section className="mt-14 rounded-xl border border-slate-200 bg-slate-900 p-6 text-slate-100 sm:p-8">
+        <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
+          <div className="max-w-2xl">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-[#B48A4E]">
+              Open Standards Participation
+            </p>
+            <h2 className="mt-2 font-serif text-2xl font-semibold text-white">
+              Public RFCs &amp; Community Standards Forum
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-300">
+              Changes to the 7 Governance Tracks, Zero-PII receipt schemas, and
+              platform parity rules are proposed and debated transparently in
+              our public governance repository with a minimum 30-day public
+              comment window.
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-3">
+            <a
+              href={settings.governanceRepoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-md bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-teal-500"
+            >
+              <GitPullRequest className="h-4 w-4" />
+              Browse RFCs
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+            <a
+              href={`${settings.governanceRepoUrl}/discussions`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-md border border-slate-700 bg-slate-800 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:border-teal-500 hover:text-teal-300"
+            >
+              <MessageSquare className="h-4 w-4" />
+              Join Discussions
+              <ExternalLink className="h-3.5 w-3.5" />
+            </a>
+          </div>
         </div>
       </section>
     </div>
