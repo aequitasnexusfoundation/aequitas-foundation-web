@@ -1,16 +1,43 @@
-# Google Cloud Run Deployment & Keystatic GitHub Mode
+# Google Cloud Run Deployment & Keystatic GitHub Mode (`anf-web`)
 
-This portal is configured for Google Cloud Run using Next.js `output: 'standalone'` and a multi-stage `Dockerfile`.
+This portal deploys to Google Cloud Run in project **`anf-web`** (`us-east1`) using Next.js `output: 'standalone'`, a multi-stage `Dockerfile`, Artifact Registry, and Google Secret Manager.
 
-## 1. Create the Keystatic GitHub App
+## 1. Create an Isolated `gcloud` Configuration
+
+Keep Foundation GCP credentials strictly separated from other accounts:
+
+```bash
+gcloud config configurations create anf-web
+gcloud config set account bgleadall@aequitasnexus.foundation
+gcloud config set project anf-web
+gcloud config set run/region us-east1
+gcloud auth login
+```
+
+Enable required APIs and create the Artifact Registry repo (one-time):
+
+```bash
+gcloud services enable \
+  run.googleapis.com \
+  cloudbuild.googleapis.com \
+  artifactregistry.googleapis.com \
+  secretmanager.googleapis.com
+
+gcloud artifacts repositories create web \
+  --repository-format=docker \
+  --location=us-east1 \
+  --description="Aequitas Nexus Foundation web portal images"
+```
+
+## 2. Create the Keystatic GitHub App
 
 Signed into **`aequitasnexusfoundation`** on GitHub, go to **Settings → Developer settings → GitHub Apps → New GitHub App**:
 
-- **GitHub App name:** `aequitas-foundation-cms` (note the resulting URL slug for `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG`)
+- **GitHub App name:** `aequitas-foundation-cms` (note the resulting URL slug for `_KEYSTATIC_APP_SLUG`)
 - **Homepage URL:** `https://aequitasnexus.foundation`
 - **Callback URL:** `https://aequitasnexus.foundation/api/keystatic/github/oauth/callback`
 - **Expire user authorization tokens:** Checked
-- **Webhook:** Uncheck *Active* (not required)
+- **Webhook:** Uncheck *Active*
 - **Repository permissions:**
   - **Contents:** Read and write
   - **Pull requests:** Read and write
@@ -18,17 +45,15 @@ Signed into **`aequitasnexusfoundation`** on GitHub, go to **Settings → Develo
 - **Where can this GitHub App be installed?** *Only on this account*
 
 After creating the app:
-1. Copy the **Client ID** (`KEYSTATIC_GITHUB_CLIENT_ID`).
+1. Copy **Client ID** (`KEYSTATIC_GITHUB_CLIENT_ID`).
 2. Generate and copy a **Client secret** (`KEYSTATIC_GITHUB_CLIENT_SECRET`).
 3. Install the app on `aequitasnexusfoundation/aequitas-foundation-web`.
-4. Generate a random 32-byte hex session secret (`KEYSTATIC_SECRET`):
+4. Generate a 32-byte hex session secret (`KEYSTATIC_SECRET`):
    ```bash
    openssl rand -hex 32
    ```
 
-## 2. Store Secrets in Google Secret Manager
-
-Never pass OAuth secrets as build args or commit them to Git. Store them in Secret Manager:
+## 3. Store Secrets in Google Secret Manager
 
 ```bash
 printf '%s' "$KEYSTATIC_GITHUB_CLIENT_ID" | gcloud secrets create KEYSTATIC_GITHUB_CLIENT_ID --data-file=-
@@ -36,26 +61,18 @@ printf '%s' "$KEYSTATIC_GITHUB_CLIENT_SECRET" | gcloud secrets create KEYSTATIC_
 printf '%s' "$KEYSTATIC_SECRET" | gcloud secrets create KEYSTATIC_SECRET --data-file=-
 ```
 
-Grant your Cloud Run service account the `roles/secretmanager.secretAccessor` role on these three secrets.
+Grant the Cloud Run runtime service account `roles/secretmanager.secretAccessor` on those secrets (and if using Cloud Build, grant the Cloud Build service account `roles/run.admin` and `roles/iam.serviceAccountUser`).
 
-## 3. Build & Deploy to Cloud Run
+## 4. Build & Deploy
 
-Because `NEXT_PUBLIC_*` variables are inlined at build time, pass `NEXT_PUBLIC_KEYSTATIC_STORAGE=github` and `NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG` during image build, and mount the three secrets at runtime:
-
+### Manual Deploy via `cloudbuild.yaml`
 ```bash
-gcloud builds submit \
-  --tag gcr.io/YOUR_GCP_PROJECT/aequitas-foundation-web \
-  --build-arg NEXT_PUBLIC_KEYSTATIC_STORAGE=github \
-  --build-arg NEXT_PUBLIC_KEYSTATIC_GITHUB_APP_SLUG=aequitas-foundation-cms
-
-gcloud run deploy aequitas-foundation-web \
-  --image gcr.io/YOUR_GCP_PROJECT/aequitas-foundation-web \
-  --region us-east1 \
-  --platform managed \
-  --allow-unauthenticated \
-  --set-secrets="KEYSTATIC_GITHUB_CLIENT_ID=KEYSTATIC_GITHUB_CLIENT_ID:latest,KEYSTATIC_GITHUB_CLIENT_SECRET=KEYSTATIC_GITHUB_CLIENT_SECRET:latest,KEYSTATIC_SECRET=KEYSTATIC_SECRET:latest"
+gcloud builds submit --config=cloudbuild.yaml --substitutions=COMMIT_SHA=manual-1
 ```
 
-## 4. Connect Continuous Deployment (Recommended)
+### Continuous Deployment (Recommended)
+In **Cloud Build → Triggers → Create Trigger** inside `anf-web`:
+- Connect `aequitasnexusfoundation/aequitas-foundation-web` (`^main$` branch)
+- Configuration: **Cloud Build configuration file (`cloudbuild.yaml`)**
 
-In **Cloud Run → Set up continuous deployment**, connect the `aequitasnexusfoundation/aequitas-foundation-web` repository (`main` branch, Dockerfile build). Whenever an editor saves changes in `/keystatic`, Keystatic commits to `main` and Cloud Run automatically rebuilds and publishes the updated static pages.
+Every Keystatic CMS save commits to `main`, automatically triggering a fresh standalone build and Cloud Run rollout.
