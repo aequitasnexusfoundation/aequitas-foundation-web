@@ -1,0 +1,11 @@
+trackNumber: 1
+trackName: Statutory Notice & Meeting Registry
+summary: >-
+  Anchors cryptographic hashes of meeting notices, agendas, and distribution
+  manifests before statutory deadlines expire, proving timely delivery without
+  exposing member rosters.
+noticeRequirement: 14 Days / 60 Days (Statutory)
+ballotPrivacyMode: notice
+statutoryExample: >-
+  Florida Chapters 718 & 720 annual election and budget meeting notices, proving
+  both 60-day first notice and 14-day second notice compliance.

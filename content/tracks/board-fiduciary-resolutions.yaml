@@ -1,0 +1,11 @@
+trackNumber: 2
+trackName: Board & Fiduciary Resolutions
+summary: >-
+  Records attributed votes cast by elected directors and officers on budgets,
+  contracts, and architectural or disciplinary determinations with immutable
+  timestamps.
+noticeRequirement: 48 Hours Posted Notice
+ballotPrivacyMode: attributed
+statutoryExample: >-
+  Board adoption of reserve funding schedules, vendor contract awards, or
+  special assessment resolutions requiring transparent fiduciary attribution.
