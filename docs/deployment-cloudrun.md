@@ -1,6 +1,6 @@
-# Google Cloud Run Deployment & Keystatic GitHub Mode (`anf-web`)
+# Google Cloud Run Deployment & Keystatic GitHub Mode (`anf-web-516720`)
 
-This portal deploys to Google Cloud Run in project **`anf-web`** (`us-east1`) using Next.js `output: 'standalone'`, a multi-stage `Dockerfile`, Artifact Registry, and Google Secret Manager.
+This portal deploys to Google Cloud Run in project **`anf-web-516720`** (`us-east1`) using Next.js `output: 'standalone'`, a multi-stage `Dockerfile`, Artifact Registry, and Google Secret Manager.
 
 ## 1. Create an Isolated `gcloud` Configuration
 
@@ -9,7 +9,7 @@ Keep Foundation GCP credentials strictly separated from other accounts:
 ```bash
 gcloud config configurations create anf-web
 gcloud config set account bgleadall@aequitasnexus.foundation
-gcloud config set project anf-web
+gcloud config set project anf-web-516720
 gcloud config set run/region us-east1
 gcloud auth login
 ```
