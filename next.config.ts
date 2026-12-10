@@ -42,6 +42,14 @@ const nextConfig: NextConfig = {
         source: '/(.*)',
         headers: securityHeaders,
       },
+      {
+        source: '/keystatic/:path*',
+        headers: [{ key: 'Cache-Control', value: 'no-store, private' }],
+      },
+      {
+        source: '/api/keystatic/:path*',
+        headers: [{ key: 'Cache-Control', value: 'no-store, private' }],
+      },
     ];
   },
 };
