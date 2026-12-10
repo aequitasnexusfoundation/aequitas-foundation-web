@@ -27,7 +27,7 @@ const securityHeaders = [
       "font-src 'self' data:",
       "style-src 'self' 'unsafe-inline'",
       "script-src 'self' 'unsafe-inline'",
-      "connect-src 'self' https://api.github.com https://verify.aequitasnexus.foundation",
+      "connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://objects.githubusercontent.com https://github.com https://verify.aequitasnexus.foundation",
     ].join('; '),
   },
 ];
