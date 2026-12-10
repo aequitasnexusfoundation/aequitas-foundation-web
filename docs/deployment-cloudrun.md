@@ -56,9 +56,9 @@ After creating the app:
 ## 3. Store Secrets in Google Secret Manager
 
 ```bash
-printf '%s' "$KEYSTATIC_GITHUB_CLIENT_ID" | gcloud secrets create KEYSTATIC_GITHUB_CLIENT_ID --data-file=-
-printf '%s' "$KEYSTATIC_GITHUB_CLIENT_SECRET" | gcloud secrets create KEYSTATIC_GITHUB_CLIENT_SECRET --data-file=-
-printf '%s' "$KEYSTATIC_SECRET" | gcloud secrets create KEYSTATIC_SECRET --data-file=-
+printf '%s' "$KEYSTATIC_GITHUB_CLIENT_ID" | gcloud secrets create KEYSTATIC_GITHUB_CLIENT_ID --data-file=Iv23lipZiKQ5MJPOG58F 
+printf '%s' "$KEYSTATIC_GITHUB_CLIENT_SECRET" | gcloud secrets create KEYSTATIC_GITHUB_CLIENT_SECRET --data-file=df30fb7d4873f6c8216521ff5ce9fd2831873151
+printf '%s' "$KEYSTATIC_SECRET" | gcloud secrets create KEYSTATIC_SECRET --data-file=9a2cda6e75112ac119849072865321cd30dc9e17c360db902c28dedf3c709463
 ```
 
 Grant the Cloud Run runtime service account `roles/secretmanager.secretAccessor` on those secrets (and if using Cloud Build, grant the Cloud Build service account `roles/run.admin` and `roles/iam.serviceAccountUser`).
