@@ -1,3 +1,4 @@
+import React from 'react';
 import { config, fields, collection, singleton } from '@keystatic/core';
 
 export default config({
@@ -17,6 +18,13 @@ export default config({
     ui: {
         brand: {
             name: 'The Aequitas Nexus Foundation CMS',
+            mark: () =>
+                React.createElement('img', {
+                    src: '/brand/universal-shield.svg',
+                    alt: 'The Aequitas Nexus Foundation Universal Shield',
+                    width: 24,
+                    height: 24,
+                }),
         },
     },
 

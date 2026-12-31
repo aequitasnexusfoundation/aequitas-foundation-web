@@ -29,6 +29,14 @@ export const metadata: Metadata = {
   description:
     'Impartial, non-profit 501(c)(6) standards steward providing tamper-evident cryptographic verification, Zero-PII ballot privacy, and court-ready audit trails for Member-Governed Communities (MGCs).',
   metadataBase: new URL('https://aequitasnexus.foundation'),
+  icons: {
+    icon: [
+      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/favicon.ico', sizes: '32x32' },
+    ],
+    shortcut: '/favicon.ico',
+    apple: '/apple-touch-icon.png',
+  },
 };
 
 export default function RootLayout({

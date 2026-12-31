@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight, EyeOff, FileCheck2, Scale, ShieldCheck } from 'lucide-react';
+import { UniversalShield } from '@/components/brand/UniversalShield';
 import { BeforeAfterSplit } from '@/components/home/BeforeAfterSplit';
 import { SampleReceipt } from '@/components/home/SampleReceipt';
 
@@ -8,7 +9,7 @@ export default function HomePage() {
     <div>
       {/* Hero */}
       <section className="border-b border-slate-200 bg-slate-50">
-        <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
+        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-10 px-4 py-16 sm:px-6 lg:flex-row lg:items-center lg:px-8 lg:py-24">
           <div className="max-w-3xl">
             <p className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-3.5 py-1 text-xs font-semibold uppercase tracking-[0.12em] text-slate-700">
               <span className="h-2 w-2 rounded-full bg-teal-600" />
@@ -39,6 +40,16 @@ export default function HomePage() {
                 Public Verifier Gateway
               </Link>
             </div>
+          </div>
+
+          <div className="hidden shrink-0 flex-col items-center rounded-2xl border border-slate-200/90 bg-white p-8 shadow-xs lg:flex">
+            <UniversalShield size={120} />
+            <span className="mt-4 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-[#B48A4E]">
+              Universal Shield
+            </span>
+            <span className="mt-1 text-xs text-slate-500">
+              Scales · Sword · Endless Lattice
+            </span>
           </div>
         </div>
       </section>
