@@ -172,7 +172,7 @@ export function SiteFooter({ settings }: SiteFooterProps) {
             standards organization. This portal (
             <span className="font-mono">aequitasnexus.foundation</span>) is
             operationally decoupled from the standalone public chain explorer (
-            <span className="font-mono">verify.aequitasnexus.foundation</span>)
+            <span className="font-mono">explorer.aequitasnexus.foundation</span>)
             and from commercial governance software providers, including Aequitas
             Nexus, Inc.
           </p>

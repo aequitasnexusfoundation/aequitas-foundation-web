@@ -4,7 +4,7 @@
 - **Legal Entity:** The Aequitas Foundation, Inc. (Delaware Non-Stock Corporation, IRC § 501(c)(6) Standards Organization).
 - **Mission:** Serve as an impartial, non-profit standards steward providing tamper-evident cryptographic verification, Zero-PII ballot privacy, and court-ready audit trails for **Member-Governed Communities (MGCs)**.
 - **Strict Separation:** This repository governs the public institutional website and Keystatic CMS (`aequitasnexus.foundation`). It is strictly decoupled from:
-  1. `verify.aequitasnexus.foundation` (Standalone Substrate/`ink!` public chain explorer).
+  1. `explorer.aequitasnexus.foundation` (Standalone Substrate/`ink!` public chain explorer).
   2. `Aequitas Nexus, Inc.` / `iris.aequitasnexus.com` (Commercial governance software platform).
 
 ## 2. Canonical Editorial & Brand Rules
@@ -37,4 +37,4 @@
 5. `/platforms` (**For Platforms & Developers**): Non-discriminatory API access rules, onboarding checklist, and published Parity Write-Fee schedule table.
 6. `/legal` (**Legal & Evidentiary Verification**): Self-authentication rules (`FRE 902` / `Fla. Stat. § 90.902`) + Custodian of Records Affidavit intake workflow.
 7. `/about` (**About Us & Symbolism**): Origin narrative, "What We Are / What We Are Not" matrix, Scales-Sword-Lattice breakdown, and Contact & Media footer (`info@`, `records@`, `certify@`, `press@aequitasnexus.foundation`).
-8. `/verifier` (**Public Verifier Gateway**): 3-step orientation and direct handoff to `https://verify.aequitasnexus.foundation`.
+8. `/verifier` (**Public Verifier Gateway**): 3-step orientation and direct handoff to `https://explorer.aequitasnexus.foundation`.

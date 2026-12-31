@@ -50,7 +50,7 @@ export default async function VerifierGatewayPage() {
           and live cryptographic inspection, the public chain explorer runs as a
           standalone application at{' '}
           <span className="font-mono text-sm font-medium text-slate-900">
-            verify.aequitasnexus.foundation
+            explorer.aequitasnexus.foundation
           </span>
           .
         </p>

@@ -39,7 +39,7 @@ export default config({
                 }),
                 verifierUrl: fields.url({
                     label: 'Live Chain Verifier URL',
-                    defaultValue: 'https://verify.aequitasnexus.foundation',
+                    defaultValue: 'https://explorer.aequitasnexus.foundation',
                 }),
                 governanceRepoUrl: fields.url({
                     label: 'Public RFC & Governance Repository URL',

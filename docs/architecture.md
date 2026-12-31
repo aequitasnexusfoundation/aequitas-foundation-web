@@ -7,7 +7,7 @@
 - **Deployment & DNS:** Cloudflare Pages or Vercel
   - Primary Domain: `https://aequitasnexus.foundation` (and `www.aequitasnexus.foundation`)
   - Redirect Domains: `aequitasnexusfoundation.org` and `aequitasnexusfoundation.com` (`301` redirect with path preservation)
-  - External Subdomain Handoff: `https://verify.aequitasnexus.foundation` (separate repository & deployment)
+  - External Subdomain Handoff: `https://explorer.aequitasnexus.foundation` (separate repository & deployment)
 
 ## 2. Directory Structure
 ```text
